@@ -47,6 +47,12 @@ app.get("/db-check", async (req, res) => {
   }
 });
 
+app.get("/cpu-test", (req, res) => {
+  const end = Date.now() + 15000;
+  while (Date.now() < end) {}
+  res.send("CPU test finished");
+});
+
 app.listen(port, () => {
   console.log(`App started on port ${port}`);
 });
